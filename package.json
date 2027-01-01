@@ -1,0 +1,21 @@
+{
+  "name": "nodesub",
+  "type": "module",
+  "scripts": {
+    "dev": "npx wrangler dev",
+    "build": "npx wrangler build",
+    "preview": "npm run build && npx wrangler preview",
+    "deploy": "npm run build && npx wrangler deploy",
+    "check": "npx tsc",
+    "format": "npx prettier --write ."
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261108.1",
+    "@trivago/prettier-plugin-sort-imports": "^6.0.2",
+    "@types/node": "^26.6.6",
+    "prettier": "^3.9.10",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.110.0"
+  }
+}
