@@ -29,7 +29,12 @@ export default {
 
           const nodes: string[] = config.nodes;
           if (config.sub !== "") {
-            const resp = await fetch(config.sub, {
+            const requester = new URL(
+              "https://runoneall.serv00.net/tools/requester.php",
+            );
+
+            requester.searchParams.set("url", config.sub);
+            const resp = await fetch(requester, {
               headers: {
                 "User-Agent": "v2rayN/7.25.6",
               },
