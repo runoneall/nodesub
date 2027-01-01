@@ -29,12 +29,7 @@ export default {
 
           const nodes: string[] = config.nodes;
           if (config.sub !== "") {
-            const proxyurl = new URL(
-              "https://vercel-tiny-apis.vercel.app/proxy",
-            );
-
-            proxyurl.searchParams.set("url", config.sub);
-            const resp = await fetch(proxyurl, {
+            const resp = await fetch(config.sub, {
               headers: {
                 "User-Agent": "v2rayN/7.25.6",
               },
