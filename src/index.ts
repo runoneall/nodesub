@@ -1,12 +1,13 @@
 import { KVNamespace } from "@cloudflare/workers-types";
-import { timingSafeEqual } from "crypto";
+import { createHash, timingSafeEqual } from "crypto";
 
 export default {
   async fetch(req: Request, env: { db: KVNamespace; token: string }) {
     const url = new URL(req.url);
     const token =
       url.searchParams.get("token") || req.headers.get("token") || "";
-    if (!timingSafeEqual(Buffer.from(token), Buffer.from(env.token)))
+    const sha256 = (data: string) => createHash("sha256").update(data).digest();
+    if (!timingSafeEqual(sha256(token), sha256(env.token)))
       return new Response(null, { status: 403 });
 
     const keys = (await env.db.list<string>()).keys;
