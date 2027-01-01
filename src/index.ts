@@ -58,7 +58,8 @@ export default {
 
               return config.exclude.some((item) => node_name.includes(item))
                 ? ""
-                : node_url + "#" + sub_name + " - " + node_name;
+                : `${node_url}#` +
+                    encodeURIComponent(`${sub_name} - ${node_name}`);
             })
             .filter((node) => node);
         }),
