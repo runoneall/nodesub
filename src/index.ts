@@ -1,4 +1,4 @@
-import { KVNamespace, Request, Response } from "@cloudflare/workers-types";
+import { KVNamespace } from "@cloudflare/workers-types";
 import { timingSafeEqual } from "crypto";
 
 export default {
