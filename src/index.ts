@@ -47,7 +47,10 @@ export default {
             .map((node) => {
               const idx = node.indexOf("#");
               const node_url = idx === -1 ? node : node.slice(0, idx);
-              const node_name = idx === -1 ? "" : node.slice(idx + 1);
+              const node_name = decodeURIComponent(
+                idx === -1 ? "" : node.slice(idx + 1),
+              );
+
               return config.exclude.some((item) => node_name.includes(item))
                 ? ""
                 : node_url + "#" + sub_name + " - " + node_name;
