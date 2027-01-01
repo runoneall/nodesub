@@ -10,7 +10,6 @@ token=
 {
   "sub": "...",
   "nodes": ["..."],
-  "exclude": ["..."],
-  "prefix": "..."
+  "exclude": ["..."]
 }
 ```

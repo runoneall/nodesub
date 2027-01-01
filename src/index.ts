@@ -21,12 +21,10 @@ export default {
             sub: string;
             nodes: string[];
             exclude: string[];
-            prefix: string;
           } = JSON.parse(raw_config);
           if (!config.sub) config.sub = "";
           if (!Array.isArray(config.nodes)) config.nodes = [];
           if (!Array.isArray(config.exclude)) config.exclude = [];
-          if (!config.prefix) config.prefix = "";
 
           const nodes: string[] = config.nodes;
           if (config.sub !== "") {
@@ -54,13 +52,9 @@ export default {
               const idx = node.indexOf("#");
               const node_url = idx === -1 ? node : node.slice(0, idx);
               const node_name = idx === -1 ? "" : node.slice(idx + 1);
-
               return config.exclude.some((item) => node_name.includes(item))
                 ? ""
-                : node_url +
-                    "#" +
-                    (config.prefix ? config.prefix + " - " : "") +
-                    node_name;
+                : node_url + "#" + sub_name + " - " + node_name;
             })
             .filter((node) => node);
         }),
